@@ -1,0 +1,670 @@
+@use '../styles/variables.scss' as *;
+
+.monitoring {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-lg;
+  align-items: flex-end;
+  padding: $spacing-xl;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  background: var(--bg-primary);
+
+  h1 {
+    margin: $spacing-xs 0;
+    color: var(--text-primary);
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  p {
+    max-width: 760px;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.eyebrow {
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.headerActions,
+.logActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  align-items: center;
+
+  select,
+  button {
+    min-height: 36px;
+  }
+}
+
+.headerActions {
+  justify-content: flex-end;
+}
+
+.notice,
+.collectorPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+
+  strong {
+    color: var(--text-primary);
+  }
+
+  em {
+    color: var(--text-tertiary);
+    font-style: normal;
+  }
+}
+
+.collectorPanel {
+  label {
+    display: flex;
+    flex: 1 1 360px;
+    align-items: center;
+    gap: $spacing-sm;
+    min-width: 0;
+    color: var(--text-secondary);
+  }
+
+  input {
+    flex: 1;
+    min-width: 220px;
+  }
+}
+
+.badgeSuccess,
+.badgeWarning {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 $spacing-sm;
+  border-radius: $radius-full;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badgeSuccess {
+  color: $success-color;
+  background: rgba($success-color, 0.12);
+}
+
+.badgeWarning {
+  color: $warning-color;
+  background: rgba($warning-color, 0.14);
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: $spacing-md;
+
+  @media (max-width: 1180px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpiCard {
+  position: relative;
+  min-height: 138px;
+  padding: $spacing-lg;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-primary);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--kpi-tone);
+  }
+
+  strong {
+    display: block;
+    margin-top: $spacing-sm;
+    color: var(--text-primary);
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.toneblue {
+  --kpi-tone: #2f80ed;
+}
+
+.tonegreen {
+  --kpi-tone: #27ae60;
+}
+
+.toneorange {
+  --kpi-tone: #f2994a;
+}
+
+.tonered {
+  --kpi-tone: #eb5757;
+}
+
+.toneteal {
+  --kpi-tone: #00a7a7;
+}
+
+.toneviolet {
+  --kpi-tone: #9b51e0;
+}
+
+.kpiLabel,
+.kpiSub {
+  display: block;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.kpiSub {
+  margin-top: $spacing-sm;
+  font-size: 12px;
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-lg;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  min-width: 0;
+  padding: $spacing-xl;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-lg;
+  background: var(--bg-primary);
+}
+
+.chartSubpanel {
+  min-width: 0;
+  padding-top: $spacing-md;
+
+  h3 {
+    margin: 0 0 $spacing-md;
+    color: var(--text-primary);
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 20px;
+    letter-spacing: 0;
+  }
+
+  p {
+    margin: $spacing-xs 0 0;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+  }
+}
+
+.pieWrap {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  gap: $spacing-lg;
+  align-items: center;
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pie {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 18px color-mix(in srgb, var(--bg-primary) 82%, transparent);
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 44%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.legend,
+.inlineLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.legend {
+  flex-direction: column;
+}
+
+.legendItem,
+.inlineLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.legendItem {
+  justify-content: space-between;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  background: var(--bg-secondary);
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex: 0 0 auto;
+  }
+
+  strong {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  em {
+    color: var(--text-tertiary);
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.inlineLegend {
+  margin-top: $spacing-sm;
+
+  i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+  }
+}
+
+.lineChartWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lineChart {
+  min-width: 620px;
+  width: 100%;
+  height: auto;
+
+  line {
+    stroke: var(--border-color);
+    stroke-width: 1;
+  }
+
+  text {
+    fill: var(--text-tertiary);
+    font-size: 11px;
+  }
+
+  polyline {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.stackedChart {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.stackedPlot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(46px, 1fr);
+  align-items: end;
+  min-height: 260px;
+  gap: $spacing-sm;
+  padding: $spacing-sm 0;
+}
+
+.stackedColumn {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  min-width: 46px;
+  height: 240px;
+  gap: $spacing-xs;
+
+  em {
+    display: block;
+    overflow: hidden;
+    color: var(--text-tertiary);
+    font-size: 10px;
+    font-style: normal;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.stackedBar {
+  display: flex;
+  flex-direction: column-reverse;
+  align-self: end;
+  width: 100%;
+  min-height: 4px;
+  overflow: hidden;
+  border-radius: $radius-sm $radius-sm 0 0;
+  background: var(--bg-secondary);
+
+  span {
+    display: block;
+    min-height: 2px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+
+  select,
+  input {
+    min-height: 36px;
+    max-width: 260px;
+  }
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+}
+
+.tableHead,
+.tableRow,
+.failureRow {
+  display: grid;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.tableHead {
+  grid-template-columns: minmax(240px, 1.6fr) 110px 110px 150px 170px;
+  padding: 0 $spacing-md $spacing-xs;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.failureRow,
+.tableRow {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tableRow {
+  grid-template-columns: minmax(240px, 1.6fr) 110px 110px 150px 170px;
+  padding: $spacing-md;
+}
+
+.failureRow {
+  grid-template-columns: minmax(260px, 1.5fr) 120px minmax(180px, 1fr) 180px;
+  padding: $spacing-md;
+}
+
+.tableGroup {
+  min-width: 0;
+}
+
+.tableRow strong,
+.failureRow strong,
+.logRow strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tableRow em,
+.failureRow em,
+.logRow em {
+  display: block;
+  min-width: 0;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modelBreakdown,
+.failureDetails {
+  margin: $spacing-xs 0 $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-left: 2px solid var(--primary-color);
+  background: color-mix(in srgb, var(--bg-secondary) 70%, transparent);
+}
+
+.modelBreakdown div,
+.failureDetails div {
+  display: grid;
+  gap: $spacing-sm;
+  padding: $spacing-xs 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.modelBreakdown div {
+  grid-template-columns: minmax(180px, 1fr) repeat(4, minmax(80px, auto));
+}
+
+.failureDetails div {
+  grid-template-columns: 180px minmax(180px, 1fr) minmax(160px, 1fr) minmax(120px, 1fr);
+}
+
+.statusTrail {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.statusTrail span {
+  width: 10px;
+  height: 20px;
+  border-radius: $radius-full;
+  background: var(--border-color);
+}
+
+.statusSuccess {
+  background: $success-color !important;
+}
+
+.statusFailed {
+  background: $error-color !important;
+}
+
+.statusIdle {
+  opacity: 0.45;
+}
+
+.emptyChart {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: $spacing-xl;
+  border: 1px dashed var(--border-color);
+  border-radius: $radius-md;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.inlineError {
+  margin-bottom: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-md;
+  background: rgba($error-color, 0.1);
+  color: $error-color;
+}
+
+.logViewport {
+  position: relative;
+  overflow: auto;
+  border: 1px solid var(--border-color);
+  border-radius: $radius-md;
+  background: var(--bg-secondary);
+}
+
+.logSpacer {
+  position: relative;
+  min-width: 980px;
+}
+
+.loadingOverlay {
+  position: sticky;
+  bottom: $spacing-sm;
+  left: 50%;
+  width: max-content;
+  margin: 0 auto;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-full;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.logRow {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) minmax(220px, 1.4fr) 82px 140px 190px 96px;
+  gap: $spacing-sm;
+  align-items: center;
+  height: 58px;
+  padding: $spacing-xs $spacing-md;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-primary);
+
+  button {
+    min-height: 32px;
+    padding: 0 $spacing-sm;
+    white-space: nowrap;
+  }
+}
+
+.logSuccess,
+.logFailed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  border-radius: $radius-full;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.logSuccess {
+  color: $success-color;
+  background: rgba($success-color, 0.12);
+}
+
+.logFailed {
+  color: $error-color;
+  background: rgba($error-color, 0.12);
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .tableHead {
+    display: none;
+  }
+
+  .tableRow,
+  .failureRow,
+  .modelBreakdown div,
+  .failureDetails div {
+    grid-template-columns: 1fr;
+  }
+
+  .logActions {
+    align-items: flex-start;
+  }
+}
